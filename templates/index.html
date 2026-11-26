@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nova AI | Your Personal Assistant</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+    <div class="background-glow glow-three"></div>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar glass-panel">
+
+            <div class="brand">
+                <div class="brand-icon">
+                    <span>✦</span>
+                </div>
+                <div>
+                    <h2>Nova AI</h2>
+                    <p>Your intelligent companion</p>
+                </div>
+            </div>
+
+            <button type="button" class="new-chat-btn" id="newChatBtn">
+                <span>＋</span>
+                <span>New conversation</span>
+            </button>
+
+            <div class="sidebar-section">
+                <p class="section-label">WORKSPACE</p>
+
+                <button type="button" class="sidebar-item active" id="assistantTabBtn">
+                    <span>◈</span>
+                    <span>AI Assistant</span>
+                </button>
+
+                <button type="button" class="sidebar-item" id="exploreTabBtn">
+                    <span>◇</span>
+                    <span>Explore AI</span>
+                </button>
+            </div>
+
+            <div class="sidebar-section history-section">
+                <p class="section-label">RECENT CHATS</p>
+                <div class="chat-history-list" id="chatHistoryList"></div>
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <div class="model-card">
+                    <div class="status-dot"></div>
+                    <div>
+                        <p class="model-name">Llama 3.2</p>
+                        <p class="model-status">Local model · Connected</p>
+                    </div>
+                </div>
+
+                <button type="button" class="clear-chat-btn" id="clearChatBtn">
+                    <span>⌫</span>
+                    Clear conversation
+                </button>
+
+                <div class="profile">
+                    <div class="avatar user-avatar">U</div>
+                    <div>
+                        <p class="profile-name">My Workspace</p>
+                        <p class="profile-status">Personal assistant</p>
+                    </div>
+                    <button type="button" class="profile-menu" id="profileMenuBtn" title="Session info">•••</button>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CHAT AREA -->
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+            <header class="topbar glass-panel">
+
+                <div class="topbar-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+
+                    <div>
+                        <h3 id="topbarTitle">AI Assistant</h3>
+                        <p class="topbar-subtitle">
+                            <span class="online-dot"></span>
+                            Ready to help you
+                        </p>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="model-badge">
+                        <span>✦</span>
+                        Llama 3.2
+                    </div>
+
+                    <div class="topbar-avatar">U</div>
+                </div>
+
+            </header>
+
+
+            <!-- CHAT CONTENT -->
+            <section class="chat-area" id="chatArea">
+
+                <!-- WELCOME SCREEN -->
+                <div class="welcome-screen" id="welcomeScreen">
+
+                    <div class="welcome-icon">
+                        <span>✦</span>
+                    </div>
+
+                    <p class="welcome-tag">YOUR PERSONAL AI ASSISTANT</p>
+
+                    <h1>
+                        Hello there! <br>
+                        <span>What can I help you with?</span>
+                    </h1>
+
+                    <p class="welcome-description">
+                        Ask questions, explore ideas, write code, or learn something new.
+                        I'm here to help you think better.
+                    </p>
+
+                    <!-- SUGGESTION CARDS -->
+                    <div class="suggestion-grid">
+
+                        <button type="button" class="suggestion-card" data-prompt="Explain artificial intelligence in simple words">
+                            <span class="suggestion-icon purple">✧</span>
+                            <span class="suggestion-title">Learn something</span>
+                            <span class="suggestion-description">Understand complex topics simply</span>
+                        </button>
+
+                        <button type="button" class="suggestion-card"
+                            data-prompt="Write a Python program to check whether a number is prime">
+                            <span class="suggestion-icon blue">⌘</span>
+                            <span class="suggestion-title">Write code</span>
+                            <span class="suggestion-description">Build and debug your projects</span>
+                        </button>
+
+                        <button type="button" class="suggestion-card" data-prompt="Give me five creative AI project ideas">
+                            <span class="suggestion-icon pink">✦</span>
+                            <span class="suggestion-title">Brainstorm ideas</span>
+                            <span class="suggestion-description">Discover new possibilities</span>
+                        </button>
+
+                        <button type="button" class="suggestion-card" data-prompt="Help me create a productive daily study plan">
+                            <span class="suggestion-icon green">◷</span>
+                            <span class="suggestion-title">Plan my day</span>
+                            <span class="suggestion-description">Organize your goals and tasks</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MESSAGES WILL BE ADDED HERE BY JAVASCRIPT -->
+                <div class="messages-container" id="messagesContainer"></div>
+
+            </section>
+
+
+            <!-- INPUT AREA -->
+            <footer class="input-section">
+
+                <div class="input-wrapper glass-panel">
+
+                    <textarea id="messageInput" placeholder="Message Nova AI..." rows="1" maxlength="1000"></textarea>
+
+                    <div class="input-bottom">
+
+                        <div class="input-tools">
+                            <span class="input-hint">
+                                ✧ Powered by local AI
+                            </span>
+                        </div>
+
+                        <div class="input-actions">
+
+                            <span class="char-count" id="charCount">
+                                0 / 1000
+                            </span>
+
+                            <button type="button" id="sendBtn" class="send-btn" title="Send message">
+                                <span>➤</span>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="disclaimer">
+                    Nova AI can make mistakes. Verify important information.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="/static/style.js"></script>
+
+</body>
+
+</html>

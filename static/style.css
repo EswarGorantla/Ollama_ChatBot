@@ -1,0 +1,908 @@
+/* ==============================
+   1. GLOBAL SETTINGS
+================================ */
+
+:root {
+    --bg: #080b16;
+    --panel: rgba(20, 25, 45, 0.62);
+    --panel-border: rgba(255, 255, 255, 0.09);
+    --text: #f4f5ff;
+    --muted: #9299b5;
+    --purple: #9270ff;
+    --blue: #5c9cff;
+    --pink: #e879f9;
+    --green: #53d6a2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+}
+
+
+/* ==============================
+   2. BACKGROUND GLOW EFFECTS
+================================ */
+
+.background-glow {
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(130px);
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: -1;
+    animation: floatGlow 12s ease-in-out infinite alternate;
+}
+
+.glow-one {
+    background: #7548ff;
+    top: -180px;
+    left: 15%;
+}
+
+.glow-two {
+    background: #176dff;
+    right: -150px;
+    top: 30%;
+    animation-delay: 2s;
+}
+
+.glow-three {
+    background: #b13dce;
+    bottom: -220px;
+    left: 40%;
+    animation-delay: 4s;
+}
+
+@keyframes floatGlow {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(50px, 35px);
+    }
+}
+
+
+/* ==============================
+   3. MAIN LAYOUT
+================================ */
+
+.app-container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    padding: 16px;
+    gap: 16px;
+}
+
+.glass-panel {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+
+/* ==============================
+   4. SIDEBAR
+================================ */
+
+.sidebar {
+    width: 270px;
+    min-width: 270px;
+    height: 100%;
+    border-radius: 22px;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+    padding: 0 5px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    background: linear-gradient(135deg, #9b73ff, #4e75ff);
+    box-shadow: 0 0 25px rgba(130, 100, 255, 0.35);
+}
+
+.brand h2 {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.brand p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.new-chat-btn {
+    height: 48px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #8b6cff, #617dff);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 6px 25px rgba(116, 94, 255, 0.2);
+}
+
+.new-chat-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(116, 94, 255, 0.4);
+}
+
+.new-chat-btn span:first-child {
+    font-size: 21px;
+}
+
+.sidebar-section {
+    margin-top: 38px;
+}
+
+.section-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #777f9d;
+    font-weight: 700;
+    margin: 0 0 15px 10px;
+}
+
+.sidebar-item {
+    width: 100%;
+    background: transparent;
+    border: 1px solid transparent;
+    font-family: inherit;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.sidebar-item:hover,
+.sidebar-item.active {
+    background: rgba(142, 117, 255, 0.12);
+    color: white;
+}
+
+.sidebar-item.active {
+    border: 1px solid rgba(142, 117, 255, 0.14);
+}
+
+.history-section {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    margin-top: 24px;
+    margin-bottom: 14px;
+}
+
+.chat-history-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-right: 2px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(150, 140, 200, 0.25) transparent;
+}
+
+.history-item-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.history-empty {
+    font-size: 11px;
+    color: var(--muted);
+    padding: 8px 10px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.model-card {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--panel-border);
+    padding: 14px;
+    border-radius: 13px;
+    margin-bottom: 14px;
+}
+
+.status-dot,
+.online-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--green);
+}
+
+.model-name {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.model-status {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.clear-chat-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--panel-border);
+    color: #b0b6cc;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 11px;
+    transition: 0.25s;
+    margin-bottom: 20px;
+}
+
+.clear-chat-btn:hover {
+    background: rgba(255, 90, 110, 0.1);
+    color: #ff8998;
+    border-color: rgba(255, 90, 110, 0.3);
+}
+
+.profile {
+    border-top: 1px solid var(--panel-border);
+    padding: 17px 3px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar,
+.topbar-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #8c70ff, #4c8dff);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.profile-name {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.profile-status {
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.profile-menu {
+    margin-left: auto;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: inherit;
+    padding: 4px 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.profile-menu:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.toast-notice {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 20;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: rgba(20, 25, 45, 0.92);
+    border: 1px solid rgba(146, 112, 255, 0.35);
+    color: var(--text);
+    font-size: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+
+/* ==============================
+   5. MAIN CONTENT
+================================ */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+/* ==============================
+   6. TOPBAR
+================================ */
+
+.topbar {
+    height: 76px;
+    min-height: 76px;
+    border-radius: 18px;
+    padding: 0 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar-left,
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.topbar h3 {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.topbar-subtitle {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.online-dot {
+    width: 6px;
+    height: 6px;
+}
+
+.model-badge {
+    padding: 9px 13px;
+    border: 1px solid var(--panel-border);
+    border-radius: 20px;
+    font-size: 10px;
+    color: #c5b6ff;
+    background: rgba(143, 112, 255, 0.08);
+}
+
+.model-badge span {
+    color: #a68cff;
+    margin-right: 5px;
+}
+
+.topbar-avatar {
+    width: 35px;
+    height: 35px;
+}
+
+.mobile-menu-btn {
+    display: none;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+
+/* ==============================
+   7. CHAT AREA
+================================ */
+
+.chat-area {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    border-radius: 18px;
+    position: relative;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(150, 140, 200, 0.3) transparent;
+}
+
+.chat-area::-webkit-scrollbar {
+    width: 5px;
+}
+
+.chat-area::-webkit-scrollbar-thumb {
+    background: rgba(150, 140, 200, 0.3);
+    border-radius: 10px;
+}
+
+
+/* ==============================
+   8. WELCOME SCREEN
+================================ */
+
+.welcome-screen {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.welcome-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #9672ff, #4d7cff);
+    display: grid;
+    place-items: center;
+    font-size: 34px;
+    box-shadow: 0 0 50px rgba(131, 102, 255, 0.3);
+    margin-bottom: 25px;
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+.welcome-tag {
+    color: #a18aff;
+    font-size: 9px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 17px;
+}
+
+.welcome-screen h1 {
+    font-size: clamp(27px, 3vw, 42px);
+    line-height: 1.3;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.welcome-screen h1 span {
+    background: linear-gradient(90deg, #b69bff, #77a9ff, #d78dff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.welcome-description {
+    max-width: 480px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 17px 0 30px;
+}
+
+
+/* ==============================
+   9. SUGGESTION CARDS
+================================ */
+
+.suggestion-grid {
+    width: min(100%, 620px);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.suggestion-card {
+    text-align: left;
+    padding: 17px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--panel-border);
+    border-radius: 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s;
+    color: white;
+}
+
+.suggestion-card:hover {
+    background: rgba(145, 117, 255, 0.09);
+    border-color: rgba(145, 117, 255, 0.35);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+.suggestion-icon {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.purple {
+    color: #b39aff;
+}
+
+.blue {
+    color: #77adff;
+}
+
+.pink {
+    color: #f19cff;
+}
+
+.green {
+    color: #6be5b2;
+}
+
+.suggestion-title {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.suggestion-description {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+
+/* ==============================
+   10. MESSAGE CONTAINER
+================================ */
+
+.messages-container {
+    width: min(100%, 850px);
+    margin: auto;
+    padding: 35px 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.messages-container:empty {
+    display: none;
+}
+
+.message {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    animation: messageIn 0.35s ease;
+}
+
+@keyframes messageIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message.user {
+    flex-direction: row-reverse;
+}
+
+.message-avatar {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #8e70ff, #527dff);
+}
+
+.message.assistant .message-avatar {
+    background: linear-gradient(135deg, #9875ff, #5b9dff);
+}
+
+.message-content {
+    max-width: 80%;
+    padding: 15px 18px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid var(--panel-border);
+    color: #e7e9f7;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.message.user .message-content {
+    background: linear-gradient(120deg,
+            rgba(131, 103, 255, 0.25),
+            rgba(77, 126, 255, 0.18));
+    border-color: rgba(151, 126, 255, 0.2);
+}
+
+
+/* ==============================
+   11. TYPING INDICATOR
+================================ */
+
+.typing-indicator {
+    display: flex;
+    gap: 5px;
+    padding: 17px 19px;
+}
+
+.typing-indicator span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a68cff;
+    animation: typing 1s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.typing-indicator span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes typing {
+
+    0%,
+    60%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+
+    30% {
+        transform: translateY(-6px);
+        opacity: 1;
+    }
+}
+
+
+/* ==============================
+   12. INPUT SECTION
+================================ */
+
+.input-section {
+    width: min(100%, 850px);
+    margin: 0 auto;
+    padding: 0 15px 8px;
+}
+
+.input-wrapper {
+    padding: 14px 16px 10px;
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.input-wrapper:focus-within {
+    border-color: rgba(147, 119, 255, 0.5);
+    box-shadow: 0 0 25px rgba(129, 101, 255, 0.1);
+}
+
+#messageInput {
+    width: 100%;
+    min-height: 32px;
+    max-height: 150px;
+    resize: none;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#messageInput::placeholder {
+    color: #7d85a4;
+}
+
+.input-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+}
+
+.input-hint {
+    font-size: 10px;
+    color: #858da9;
+}
+
+.input-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.char-count {
+    font-size: 9px;
+    color: #747d9c;
+}
+
+.send-btn {
+    width: 37px;
+    height: 37px;
+    border: none;
+    border-radius: 11px;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #9674ff, #587eff);
+    box-shadow: 0 4px 15px rgba(126, 100, 255, 0.3);
+    transition: 0.25s;
+}
+
+.send-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 5px 20px rgba(126, 100, 255, 0.5);
+}
+
+.send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.disclaimer {
+    text-align: center;
+    color: #6f7894;
+    font-size: 9px;
+    margin-top: 12px;
+}
+
+
+/* ==============================
+   13. RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 900px) {
+
+    .sidebar {
+        width: 230px;
+        min-width: 230px;
+    }
+
+    .welcome-screen h1 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .app-container {
+        padding: 8px;
+        gap: 0;
+    }
+
+    .sidebar {
+        position: fixed;
+        left: 8px;
+        top: 8px;
+        bottom: 8px;
+        height: auto;
+        z-index: 10;
+        width: 270px;
+        transform: translateX(-120%);
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        width: 100%;
+    }
+
+    .topbar {
+        padding: 0 14px;
+    }
+
+    .mobile-menu-btn {
+        display: block;
+    }
+
+    .model-badge {
+        display: none;
+    }
+
+    .welcome-screen {
+        padding: 20px 12px;
+    }
+
+    .welcome-screen h1 {
+        font-size: 28px;
+    }
+
+    .welcome-description {
+        font-size: 11px;
+    }
+
+    .suggestion-grid {
+        gap: 8px;
+    }
+
+    .suggestion-card {
+        padding: 12px;
+    }
+
+    .messages-container {
+        padding: 20px 10px;
+    }
+
+    .message-content {
+        max-width: 90%;
+        font-size: 12px;
+    }
+
+    .input-section {
+        padding: 0 5px 8px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .suggestion-grid {
+        grid-template-columns: 1fr;
+    }
+}
